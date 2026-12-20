@@ -1,0 +1,5 @@
+body {
+	position: fixed;
+	inset: 0;
+	background: center / cover no-repeat fixed;
+}
