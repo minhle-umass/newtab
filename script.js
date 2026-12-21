@@ -1,5 +1,5 @@
 const KEYBINDS = Object.fromEntries(
-	"QWERTYASDFGZXCVB"
+	"QWERTASDFGZXCVB"
 		.split("")
 		.map((k, i) => [`Key${k}`, { r: Math.floor(i / 5), c: i % 5 }])
 );
@@ -28,22 +28,50 @@ const TEMP = {
 				"baz": { name: "baz", },
 				"qux": { name: "qux", },
 				"a": { name: "aaa", index: 2 },
-				"b": { name: "bbb", index: 8 },
+				"b": { name: "bbb", index: 9 },
 				"yik": { name: "yik", },
+				"c": {
+					name: "ccc", index: 14, tree: {
+						"d": { name: "ddd", index: 16 },
+					}
+				},
 			},
 		},
 	},
 };
 
+function handleTileClick(event, aux = false) {
+	event.preventDefault();
+	$(event.target).css("background-color", aux ? "cyan" : "green");
+}
+
 $(function () {
 	setBackground();
 	renderPath();
 
-	$(document).on("click", () => {
-		let l = new URL(window.location.href);
-		l.searchParams.set("foo", "bar");
-		window.history.pushState({}, "", l);
+	$(document).on("keydown", event => {
+		const key = event.code;
+		const binding = KEYBINDS[key];
+		const dimension = parseInt($("#tree").css("--dimension"));
+
+		if (!binding || binding.r >= dimension || binding.c >= dimension) {
+			return;
+		}
+
+		const index = binding.r * dimension + binding.c;
+		const element = $("#tree").find(".tile").eq(index);
+
+		if (event.shiftKey)
+			element.trigger("auxclick");
+		else
+			element.trigger("click");
 	});
+
+	// $(document).on("click", () => {
+	// 	let l = new URL(window.location.href);
+	// 	l.searchParams.set("foo", "bar");
+	// 	window.history.pushState({}, "", l);
+	// });
 });
 
 function setBackground() {
@@ -92,6 +120,9 @@ function renderTree(tree) {
 	const processed = serializeNodes(tree);
 	const fragment = document.createDocumentFragment();
 
+	const size = Math.sqrt(processed.length);
+	$tree.css("--dimension", size);
+
 	for (const node of processed) {
 		if (node == null) {
 			const clone = useTemplate($empty);
@@ -104,8 +135,6 @@ function renderTree(tree) {
 		}
 	}
 
-	const axis = `repeat(${Math.sqrt(processed.length)}, var(--box-size))`;
-	$tree.css("grid-template", `${axis} / ${axis}`);
 	$tree.append(fragment);
 	$("body").attr("data-valid", "true");
 }

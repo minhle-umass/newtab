@@ -18,6 +18,7 @@ body {
 	--box-size: calc(6vh + 6vw);
 
 	display: inline-grid;
+	grid-template: repeat(var(--dimension), var(--box-size)) / repeat(var(--dimension), var(--box-size));
 	gap: calc(0.125 * var(--box-size));
 
 	&>* {
