@@ -40,8 +40,9 @@ const TEMP = {
 	},
 };
 
-function handleTileClick(event, aux = false) {
+function handleTileClick(event) {
 	event.preventDefault();
+	const aux = event.shiftKey || event.button === 1 || event.button === 2;
 	$(event.target).css("background-color", aux ? "cyan" : "green");
 }
 
@@ -50,8 +51,8 @@ $(function () {
 	renderPath();
 
 	$(document).on("keydown", event => {
-		const key = event.code;
-		const binding = KEYBINDS[key];
+		const { code, shiftKey } = event;
+		const binding = KEYBINDS[code];
 		const dimension = parseInt($("#tree").css("--dimension"));
 
 		if (!binding || binding.r >= dimension || binding.c >= dimension) {
@@ -61,10 +62,7 @@ $(function () {
 		const index = binding.r * dimension + binding.c;
 		const element = $("#tree").find(".tile").eq(index);
 
-		if (event.shiftKey)
-			element.trigger("auxclick");
-		else
-			element.trigger("click");
+		element.trigger($.Event("mousedown", { shiftKey }));
 	});
 
 	// $(document).on("click", () => {

@@ -20,15 +20,15 @@ body {
 	display: inline-grid;
 	grid-template: repeat(var(--dimension), var(--box-size)) / repeat(var(--dimension), var(--box-size));
 	gap: calc(0.125 * var(--box-size));
+}
 
-	&>* {
-		margin: 0;
-		place-self: stretch;
-		background-color: red;
+.tile {
+	margin: 0;
+	place-self: stretch;
+	background-color: red;
 
-		&:empty {
-			background-color: blue;
-		}
+	&.empty {
+		background-color: blue;
 	}
 }
 

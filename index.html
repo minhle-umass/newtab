@@ -14,10 +14,10 @@
 
 <body data-valid="true">
 	<template id="tile-empty">
-		<p class="tile"></p>
+		<p class="tile empty"></p>
 	</template>
 	<template id="tile">
-		<p class="tile" onclick="handleTileClick(event)" onauxclick="handleTileClick(event, true)">FOO</p>
+		<p class="tile" oncontextmenu="event.preventDefault()" onmousedown="handleTileClick(event)">FOO</p>
 	</template>
 	<section id="tree">
 	</section>
