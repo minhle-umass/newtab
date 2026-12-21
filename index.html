@@ -9,7 +9,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<link href="style.css" rel="stylesheet">
-	<script src="jquery-4.1.0.slim.min.js" defer></script>
+	<script src="static/jquery-4.1.0.slim.min.js" defer></script>
 </head>
 
 <body data-valid="true">
@@ -17,7 +17,7 @@
 		<p class="tile empty"></p>
 	</template>
 	<template id="tile">
-		<p class="tile" oncontextmenu="event.preventDefault()" onmousedown="handleTileClick(event)">FOO</p>
+		<p class="tile" oncontextmenu="handleRightClick(event)" onmousedown="handleAnyClick(event)">FOO</p>
 	</template>
 	<section id="tree">
 	</section>

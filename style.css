@@ -1,13 +1,26 @@
+@font-face {
+	font-family: 'Afacad';
+	src: url('static/Afacad-VariableFont_wght.ttf') format('truetype');
+}
+
+:root {
+	--color-fg: hsl(from dimgray h s l / 0.8);
+	--color-bg1: hsl(from dimgray h s l / 0.7);
+	--color-bg2: hsl(from black h s l / 0.33);
+
+	--box-size: calc(6vh + 6vw);
+	--aux-size: calc(0.15 * var(--box-size));
+}
+
 body {
 	position: fixed;
 	inset: 0;
+
 	margin: 0;
 	padding: 0;
-
-	display: flex;
-	place-content: center;
-	place-items: center;
 	background: center / cover no-repeat fixed;
+
+	font-family: 'Afacad', sans-serif;
 }
 
 #tree {
@@ -15,20 +28,41 @@ body {
 		display: none;
 	}
 
-	--box-size: calc(6vh + 6vw);
+	position: fixed;
+	inset: 0;
 
 	display: inline-grid;
 	grid-template: repeat(var(--dimension), var(--box-size)) / repeat(var(--dimension), var(--box-size));
-	gap: calc(0.125 * var(--box-size));
+	gap: var(--aux-size);
+	place-content: center;
+
+	perspective: 1000px;
+	backdrop-filter: blur(4px);
 }
 
 .tile {
-	margin: 0;
 	place-self: stretch;
-	background-color: red;
+	margin: 0;
+	padding: calc(0.5 * var(--aux-size));
+
+	border: 1.5px solid var(--color-fg);
+	border-radius: var(--aux-size);
+	box-shadow: 0 0 var(--aux-size) black;
+	background-color: var(--color-bg1);
+
+	transition: all 0.125s cubic-bezier(0, 0, 0.2, 1.7);
 
 	&.empty {
-		background-color: blue;
+		background-color: var(--color-bg2);
+	}
+
+	&:not(.empty) {
+		cursor: pointer;
+	}
+
+	&:hover {
+		filter: brightness(1.1);
+		transform: scale(1.05);
 	}
 }
 
@@ -37,5 +71,14 @@ body {
 		display: none;
 	}
 
+	position: absolute;
+	inset: 0;
+
+	width: fit-content;
+	height: fit-content;
+	margin: auto;
+	padding: 1rem;
+
+	font-size: 2em;
 	background-color: white;
 }

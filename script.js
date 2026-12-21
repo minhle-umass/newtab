@@ -40,9 +40,17 @@ const TEMP = {
 	},
 };
 
-function handleTileClick(event) {
+function handleRightClick(event) {
 	event.preventDefault();
+	handleTileClick(event, true);
+}
+
+function handleAnyClick(event) {
 	const aux = event.shiftKey || event.button === 1 || event.button === 2;
+	handleTileClick(event, aux);
+}
+
+function handleTileClick(event, aux) {
 	$(event.target).css("background-color", aux ? "cyan" : "green");
 }
 
