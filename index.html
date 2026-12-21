@@ -9,11 +9,19 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<link href="style.css" rel="stylesheet">
-	<script src="jquery-4.1.0.slim.min.js" async></script>
+	<script src="jquery-4.1.0.slim.min.js" defer></script>
 </head>
 
-<body>
-	<p>Hello, world!</p>
+<body data-valid="true">
+	<template id="tile-empty">
+		<p></p>
+	</template>
+	<template id="tile">
+		<p class="tile">FOO</p>
+	</template>
+	<section id="tree">
+	</section>
+	<p id="message">Oops! Something went wrong.</p>
 
 	<script src="script.js" defer></script>
 </body>

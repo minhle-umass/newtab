@@ -2,6 +2,7 @@
 	"compilerOptions": {
 		"target": "esnext",
 		"module": "CommonJS",
-		"checkJs": true
+		"checkJs": true,
+		"noImplicitAny": false,
 	},
 }
