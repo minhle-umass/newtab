@@ -40,45 +40,69 @@ const TEMP = {
 	},
 };
 
-function handleRightClick(event) {
-	event.preventDefault();
-	handleTileClick(event, true);
-}
-
-function handleAnyClick(event) {
-	const aux = event.shiftKey || event.button === 1 || event.button === 2;
-	handleTileClick(event, aux);
-}
-
-function handleTileClick(event, aux) {
-	$(event.target).css("background-color", aux ? "cyan" : "green");
-}
-
 $(function () {
+	setBindings();
 	setBackground();
 	renderPath();
 
+	// let l = new URL(window.location.href);
+	// l.searchParams.set("foo", "bar");
+	// window.history.pushState({}, "", l);
+});
+
+function setBindings() {
 	$(document).on("keydown", event => {
 		const { code, shiftKey } = event;
 		const binding = KEYBINDS[code];
 		const dimension = parseInt($("#tree").css("--dimension"));
 
-		if (!binding || binding.r >= dimension || binding.c >= dimension) {
+		if (!binding || binding.r >= dimension || binding.c >= dimension)
 			return;
-		}
 
-		const index = binding.r * dimension + binding.c;
+		const index = dimension * binding.r + binding.c;
 		const element = $("#tree").find(".tile").eq(index);
 
-		element.trigger($.Event("mousedown", { shiftKey }));
+		element.trigger($.Event("click", { shiftKey }));
 	});
 
-	// $(document).on("click", () => {
-	// 	let l = new URL(window.location.href);
-	// 	l.searchParams.set("foo", "bar");
-	// 	window.history.pushState({}, "", l);
-	// });
-});
+	$("#tree").on("click contextmenu", event => {
+		console.log(event);
+		console.log(event.shiftKey);
+
+		if (event.type === "contextmenu") {
+			event.preventDefault();
+			var aux = true;
+		}
+
+		const source = findEventSource(event);
+		if (source == null)
+			return;
+
+		// @ts-expect-error: aux might be intentionally undefined
+		followLink(source, aux || event.shiftKey);
+	});
+}
+
+function findEventSource(event) {
+	let current = event.target;
+	while (current != null) {
+		if (current == event.currentTarget)
+			// Clicked outside a tile
+			return null;
+		else if (current.classList.contains("empty"))
+			return null;
+		else if (current.classList.contains("tile"))
+			return current;
+
+		current = current.parentElement;
+	}
+
+	return null;
+}
+
+function followLink(tile, aux) {
+	tile.style.backgroundColor = aux ? "cyan" : "green";
+}
 
 function setBackground() {
 	const id = Math.floor(Math.random() * 12);
