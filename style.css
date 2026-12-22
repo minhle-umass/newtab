@@ -41,11 +41,12 @@ body {
 	inset: 0;
 
 	display: inline-grid;
-	grid-template: repeat(var(--dimension), var(--box-size)) / repeat(var(--dimension), var(--box-size));
+	grid-template-rows: repeat(var(--dimension), var(--box-size));
+	grid-template-columns: repeat(var(--dimension), var(--box-size));
 	gap: var(--aux-size);
 	place-content: center;
 
-	perspective: 1000px;
+	font-size: 1.25rem;
 }
 
 .tile {
@@ -84,7 +85,11 @@ body {
 		position: absolute;
 		inset: 0;
 
+		display: grid;
+		place-content: center;
+		place-items: center;
 		padding: var(--aux-half);
+		gap: 0.5rem;
 	}
 }
 
@@ -101,6 +106,6 @@ body {
 	margin: auto;
 	padding: 1rem;
 
-	font-size: 2em;
+	font-size: 2rem;
 	background-color: white;
 }

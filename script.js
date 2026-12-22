@@ -160,7 +160,7 @@ function renderTree(tree) {
 		}
 		else {
 			const clone = useTemplate($tile);
-			$(clone).find(".label").text(node.name ?? "noname");
+			populateTile(clone, node);
 			fragment.appendChild(clone);
 		}
 	}
@@ -203,4 +203,14 @@ function serializeNodes(tree) {
 function useTemplate($template) {
 	const content = $template.prop("content");
 	return document.importNode(content, true);
+}
+
+function populateTile(tile, node) {
+	const $tile = $(tile);
+
+	$tile.find(".name")
+		.text(node.name ?? "noname");
+
+	$tile.find(".icon")
+		.attr("src", node.icon ?? "https://placehold.co/64?text=icon");
 }
