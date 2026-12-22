@@ -4,12 +4,14 @@
 }
 
 :root {
-	--color-fg: hsl(from dimgray h s l / 0.8);
+	--color-fg1: hsl(from whitesmoke h s l / 0.9);
+	--color-fg2: hsl(from gray h s l / 0.8);
 	--color-bg1: hsl(from dimgray h s l / 0.7);
 	--color-bg2: hsl(from black h s l / 0.33);
 
 	--box-size: calc(6vh + 6vw);
 	--aux-size: calc(0.15 * var(--box-size));
+	--aux-half: calc(0.5 * var(--aux-size));
 }
 
 body {
@@ -23,12 +25,19 @@ body {
 	font-family: 'Afacad', sans-serif;
 }
 
+#background {
+	position: absolute;
+	inset: 0;
+
+	backdrop-filter: blur(4px);
+}
+
 #tree {
 	:not([data-valid="true"])>& {
 		display: none;
 	}
 
-	position: fixed;
+	position: absolute;
 	inset: 0;
 
 	display: inline-grid;
@@ -37,20 +46,21 @@ body {
 	place-content: center;
 
 	perspective: 1000px;
-	backdrop-filter: blur(4px);
 }
 
 .tile {
 	place-self: stretch;
 	margin: 0;
-	padding: calc(0.5 * var(--aux-size));
 
-	border: 1.5px solid var(--color-fg);
+	border: 1.5px solid var(--color-fg2);
 	border-radius: var(--aux-size);
-	box-shadow: 0 0 var(--aux-size) black;
-	background-color: var(--color-bg1);
 
-	transition: all 0.125s cubic-bezier(0, 0, 0.2, 1.7);
+	color: var(--color-fg1) !important;
+	background-color: var(--color-bg1);
+	box-shadow: 0 0 var(--aux-size) rgb(from black r g b / 80%);
+	backdrop-filter: blur(4px);
+
+	transition: all 0.25s cubic-bezier(0, 0, 0.2, 1.7);
 
 	&.empty {
 		background-color: var(--color-bg2);
@@ -61,8 +71,18 @@ body {
 	}
 
 	&:hover {
+		backdrop-filter: blur(12px);
 		filter: brightness(1.1);
 		transform: scale(1.05);
+	}
+
+	a {
+		color: inherit;
+
+		position: absolute;
+		inset: 0;
+
+		padding: var(--aux-half);
 	}
 }
 

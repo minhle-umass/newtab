@@ -136,7 +136,7 @@ function renderTree(tree) {
 		}
 		else {
 			const clone = useTemplate($tile);
-			$(clone).find(".tile").text(node.name ?? "noname");
+			$(clone).find(".label").text(node.name ?? "noname");
 			fragment.appendChild(clone);
 		}
 	}

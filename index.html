@@ -13,11 +13,17 @@
 </head>
 
 <body data-valid="true">
+	<div id="background"></div>
 	<template id="tile-empty">
 		<p class="tile empty"></p>
 	</template>
 	<template id="tile">
-		<p class="tile" oncontextmenu="handleRightClick(event)" onmousedown="handleAnyClick(event)">FOO</p>
+		<p class="tile" oncontextmenu="handleRightClick(event)" onmousedown="handleAnyClick(event)">
+			<a class="link" href="" target="_blank" rel="noopener noreferrer">
+				<img src="" alt="">
+				<span class="label">FOO</span>
+			</a>
+		</p>
 	</template>
 	<section id="tree">
 	</section>
